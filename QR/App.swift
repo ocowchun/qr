@@ -42,6 +42,12 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, ObservableOb
     }()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Load the Dock tile directly even when macOS has cached an older bundle icon.
+        if let file = Bundle.main.object(forInfoDictionaryKey: "CFBundleIconFile") as? String,
+           let url = Bundle.main.url(forResource: file, withExtension: nil),
+           let icon = NSImage(contentsOf: url) {
+            NSApp.applicationIconImage = icon
+        }
         guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
         defaults.register(defaults: ["scanOnLaunch": true])
         installMenu()

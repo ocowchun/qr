@@ -4,6 +4,15 @@ import XCTest
 
 final class WindowTests: XCTestCase {
     @MainActor
+    func testRunningApplicationUsesPorcelainIcon() async throws {
+        let icon = try XCTUnwrap(NSApp.applicationIconImage)
+        var bounds = NSRect(x: 0, y: 0, width: 512, height: 512)
+        let image = try XCTUnwrap(icon.cgImage(forProposedRect: &bounds, context: nil, hints: nil))
+        let values = try await QRDecoder.decode(image)
+        XCTAssertEqual(values, ["You scanned the scanner."])
+    }
+
+    @MainActor
     func testPreviewAndClosePreserveSession() async throws {
         let app = try XCTUnwrap(NSApp.delegate as? QR.App)
         let payload = "https://example.org/"
