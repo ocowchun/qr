@@ -46,3 +46,14 @@ import Testing
     let decoded = try await QRDecoder.decode(cg)
     #expect(decoded == ["QR test"])
 }
+
+@Test func mixedScaleSelection() {
+    let display = CGRect(x: -1200, y: 200, width: 1200, height: 800)
+    let pixels = CGSize(width: 2400, height: 1600)
+    let rect = CGRect(x: -1100.25, y: 300, width: 120, height: 50)
+    #expect(ScreenScanner.pixelRect(rect, display: display, pixels: pixels) ==
+        CGRect(x: 199, y: 1300, width: 241, height: 100))
+    let edge = CGRect(x: -10, y: 990, width: 50, height: 50)
+    #expect(ScreenScanner.pixelRect(edge, display: display, pixels: pixels) ==
+        CGRect(x: 2380, y: 0, width: 20, height: 20))
+}
